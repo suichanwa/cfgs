@@ -17,6 +17,15 @@ Personal configuration dotfiles.
 
 ---
 
+### macOS Setup
+
+![macOS Desktop Preview](assets/macos.png)
+
+- **Window Manager**: `yabai/` (BSP tiling, display profile switching, native menu bar autohide)
+- **Bar**: `sketchybar/` (Single-observer `yabai` spaces + native Mach/IOKit `sys_stats` C helper for CPU, GPU, RAM, Swap, and Disk)
+
+---
+
 ### Installation on Arch Linux
 
 Clone the repository and run the automated installer:
