@@ -16,7 +16,7 @@ python3 -c "import ctypes; sl = ctypes.cdll.LoadLibrary('/System/Library/Private
 yabai -m config layout bsp
 
 # Spacing (Accommodates Sketchybar on top)
-yabai -m config top_padding 38
+yabai -m config top_padding 34
 yabai -m config bottom_padding 0
 yabai -m config left_padding 0
 yabai -m config right_padding 0
