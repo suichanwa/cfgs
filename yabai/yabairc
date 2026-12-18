@@ -1,0 +1,49 @@
+#!/usr/bin/env sh
+
+# Load Scripting Additions (WindowServer & Dock injection)
+sudo yabai --load-sa
+yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+
+# Profile auto-switcher for display connection/disconnection
+yabai -m signal --add event=display_added action="/Users/suiseika/.config/skhd/helpers/switch_profile.sh auto"
+yabai -m signal --add event=display_removed action="/Users/suiseika/.config/skhd/helpers/switch_profile.sh auto"
+/Users/suiseika/.config/skhd/helpers/switch_profile.sh auto &
+
+# Ensure macOS native menu bar autohide is enforced in SkyLight
+python3 -c "import ctypes; sl = ctypes.cdll.LoadLibrary('/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight'); sl.SLSSetMenuBarAutohideEnabled(sl.SLSMainConnectionID(), 1)" 2>/dev/null || true
+
+# Layout — bsp = binary space partitioning, closest thing to i3's default tiling
+yabai -m config layout bsp
+
+# Spacing (Accommodates Sketchybar on top)
+yabai -m config top_padding 38
+yabai -m config bottom_padding 0
+yabai -m config left_padding 0
+yabai -m config right_padding 0
+
+# Inner gap (Clean separation between windows)
+yabai -m config window_gap 6
+
+# New window placement
+yabai -m config window_placement second_child
+
+# Mouse behavior (i3-style mouse drag & resize)
+yabai -m config mouse_follows_focus on
+yabai -m config focus_follows_mouse autofocus
+yabai -m config mouse_modifier alt
+yabai -m config mouse_action1 move
+yabai -m config mouse_action2 resize
+yabai -m config mouse_drop_action swap
+
+# Disable animations for snappier feel (matters more on your CPU)
+yabai -m config window_animation_duration 0.0
+yabai -m config window_shadow off
+
+# Some apps genuinely can't/shouldn't be tiled — exclude them (like i3 "floating" rules)
+yabai -m rule --add app="^System Settings$" manage=off
+yabai -m rule --add app="^Finder$" manage=off
+yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Archive Utility$" manage=off
+yabai -m rule --add app="^Google Chrome for Testing$" manage=off
+yabai -m rule --add app="^Chromium$" manage=off
+
